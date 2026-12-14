@@ -267,6 +267,7 @@
 | [receiver-legacy](https://github.com/DeteCam/receiver-legacy) | 레거시 돌판(알루미늄 판 회전) 설계 · 코드 · 계산. 비교 기준(3.2절 8번)으로 쓴다 |
 | [ai](https://github.com/DeteCam/ai) | 카메라 판별, 방향 · 위치 추정 알고리즘 스펙 |
 | [app](https://github.com/DeteCam/app) | 스마트폰 앱(수신기 조종, AR 표시) 스펙과 API 계약 |
+| [papers](https://github.com/DeteCam/papers) (비공개) | 참고 논문 PDF(주제 폴더 5개, `연도_짧은이름_내용.pdf`). 출판사 PDF라 공개하지 않는다 |
 
 - v6(84 mm PCB 2기) 설계와 코드는 receiver 저장소의 커밋 [`75b2f11`](https://github.com/DeteCam/receiver/tree/75b2f11)에 남아 있다(보관 브랜치 `archive/v6-nano2`는 2026-12-13에 지웠고, 커밋은 main 기록 안에 있다). 그 숫자는 쓰지 않는다(9장).
 - 기술 검증 보고서(v6 숫자가 독립 검증과 다른 이유, 회전 수신기 계산 결과)는 2026-12-13에 저장소를 정리하며 지웠다. 마지막 판은 커밋 [`95ea281`](https://github.com/DeteCam/docs/blob/95ea281/기술검증_보고서.md)에 있다(시뮬레이션 규칙 5.1의 3 · 4번을 지키지 않은 부분이 있는 문서다).
@@ -293,4 +294,4 @@
 | 2026-12-02 | 사용자 결정(12-01 밤) 반영. R3: 자리를 미리 정해 두는 것 말고도, 시험실 밖에서는 앞 자리들의 추정 위치를 보고 앱이 다음 자리를 고를 수 있게 함(다가가 재기). R8: 삼각대도 쓰지 않음(수신기는 가구 위 · 벽 거치대에 둔다). 5.2절 수신 자리에 같은 내용을 맞춤. 목표(1장)는 바꾸지 않음 |
 | 2026-12-02 밤 | 8.3절 추가: STL · G-code를 만들 때 사서 쓰는 부품의 치수를 모두 고려하고 치수표 · 자리 검사로 남긴다, 겉모양을 바꿔도 계산 모델에 들어간 자리는 바꾸지 않는다(사용자 요청). 목표 · 요구사항은 바꾸지 않음 |
 | 2026-12-13 | 사용자 요청(12-12) 반영. 5.1절 10번 · 5.3절: 저장소에는 지금 만드는 구조와 가장 가까운 계산만 두고, 지운 계산은 결론과 기록이 있는 커밋을 시뮬레이션 기록에 남긴다. 8.3절: 부품을 바꾸면 무게 · 모터 힘 · 넘어짐을 다시 계산한다. 10장: receiver 설명을 지금 내용으로 고치고 기술 검증 보고서(v6 기록)를 뺌, v6 설계는 지운 보관 브랜치 대신 커밋 `75b2f11`로 가리킴. 목표 · 요구사항은 바꾸지 않음 |
-| 2026-12-15 | receiver · docs · ai · app · .github 저장소의 파일 · 폴더 이름을 내용이 드러나게 바꾼 것에 맞춰 경로만 고침: 5.1절 3번의 계획서 이름(`simulation/계획_YYYY-MM-DD_이름.md`), 5.3 · 8.3절과 10장의 receiver 경로(`sim/` → `simulation/`, `hw/` → `hardware/`), 10장 docs의 원칙 파일 · 조사 폴더 이름(`constitution.md` → `프로젝트_원칙.md`, `조사/` → `research/`). 이름 규칙은 [CONTRIBUTING 6절](https://github.com/DeteCam/.github/blob/main/CONTRIBUTING.md#6-파일--폴더-이름-규칙). 목표 · 요구사항 · 규칙은 바꾸지 않음 |
+| 2026-12-15 | receiver · docs · ai · app · .github 저장소의 파일 · 폴더 이름을 내용이 드러나게 바꾼 것에 맞춰 경로만 고침: 5.1절 3번의 계획서 이름(`simulation/계획_YYYY-MM-DD_이름.md`), 5.3 · 8.3절과 10장의 receiver 경로(`sim/` → `simulation/`, `hw/` → `hardware/`), 10장 docs의 원칙 파일 · 조사 폴더 이름(`constitution.md` → `프로젝트_원칙.md`, `조사/` → `research/`). 이름 규칙은 [CONTRIBUTING 6절](https://github.com/DeteCam/.github/blob/main/CONTRIBUTING.md#6-파일--폴더-이름-규칙). 목표 · 요구사항 · 규칙은 바꾸지 않음. 10장에 비공개 papers 저장소(참고 논문) 추가 |

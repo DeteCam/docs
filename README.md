@@ -25,5 +25,6 @@
 | [ai](https://github.com/DeteCam/ai) | 카메라 판별, 3차원 방향 · 위치 추정(두 편파), 신뢰도, 다가가 재기의 다음 자리 · 멈춤 규칙 |
 | [app](https://github.com/DeteCam/app) | 스마트폰 앱: 수신기 조종, 다가가 재기 안내, 수신기 자리 · 방향 재기(AR), AR 표시 |
 | [receiver-legacy](https://github.com/DeteCam/receiver-legacy) | 예전 돌판 수신기. 비교 기준으로만 쓴다 |
+| [papers](https://github.com/DeteCam/papers) (비공개) | 참고 논문 PDF를 주제별로 모은 곳. 출판사 PDF라 공개하지 않는다 |
 
 시뮬레이션 숫자는 모두 계산값이며 설계를 고르는 근거로만 쓴다. 3차원 위치 · 다가가 재기 · 머리 판정의 근거 표는 [receiver의 3차원 최선 구조 결과](https://github.com/DeteCam/receiver/blob/main/simulation/3차원_최선_구조_결과.md)(12-01), 머리 덮개의 영향은 [머리 덮개 결과](https://github.com/DeteCam/receiver/blob/main/simulation/머리_덮개_결과.md)(12-08)에 있다. 그 전 계산(11-24 ~ 11-30)의 코드와 문서는 2026-12-13에 지웠고, 남은 결론과 마지막 커밋은 [시뮬레이션 기록](https://github.com/DeteCam/receiver/blob/main/simulation/README.md) 1절에 있다.
