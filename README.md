@@ -8,22 +8,22 @@
 - [`인수인계.md`](인수인계.md) — **지금 상황 한 장 요약**: 확정된 것, 다음 할 일, 남은 위험, 문서 지도
 - [`AGENTS.md`](AGENTS.md) — **작업 기준서**: 범위, 목표(G1~G4), 요구사항(R1~R11), 시뮬레이션 · 조사 · 검증 · 구매 규칙. 다른 문서와 다르면 이 파일이 맞다.
 - [`현재_방향.md`](현재_방향.md) — **지금 고른 설계**: 수신기 구성, 소프트웨어 · AI가 맡는 일, 버린 방향, 아직 확인하지 않은 것, 부품과 비용, 결정 기록
-- [`constitution.md`](constitution.md) — 원칙
+- [`프로젝트_원칙.md`](프로젝트_원칙.md) — 원칙
 
 ## 핵심 문서
 - [`주제_설명서.md`](주제_설명서.md) — 과제 주제 설명 (쉬운 설명)
 - [`구매_부품_목록.md`](구매_부품_목록.md) — 부품 그림 · 값 · 재고 · 배송 예정, 사는 순서, 구매 전 확인표
-- [`조사/소프트웨어_AI_개선과_사전_검증.md`](조사/소프트웨어_AI_개선과_사전_검증.md) — 조사 보고서(11-26): 소프트웨어 · AI가 맡을 일, 실물 없이 확인한 호환성과 위험
-- [`조사/수신기_부품_실제_치수와_무게.md`](조사/수신기_부품_실제_치수와_무게.md) — 조사 보고서(12-12): 사서 쓰는 부품의 실제 치수와 무게를 문서 · 판매 글에서 다시 확인한 것
+- [`research/소프트웨어_AI_개선과_사전_검증.md`](research/소프트웨어_AI_개선과_사전_검증.md) — 조사 보고서(11-26): 소프트웨어 · AI가 맡을 일, 실물 없이 확인한 호환성과 위험
+- [`research/수신기_부품_실제_치수와_무게.md`](research/수신기_부품_실제_치수와_무게.md) — 조사 보고서(12-12): 사서 쓰는 부품의 실제 치수와 무게를 문서 · 판매 글에서 다시 확인한 것
 - [`specs/000-system/spec.md`](specs/000-system/spec.md) — 시스템 스펙
-- [`plan/종합설계 요약 계획서.md`](plan/종합설계%20요약%20계획서.md) — 한 쪽 요약
+- [`capstone_plan/종합설계_요약_계획서.md`](capstone_plan/종합설계_요약_계획서.md) — 한 쪽 요약
 
 ## 저장소
 | 저장소 | 내용 |
 |---|---|
-| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 출력 부품 CAD · STL · G-code(Bambu Lab X1C), 조립 순서 · 배선표 · 조립 영상(`hw/`), 시뮬레이션 코드 · 계획서 · 결과(`sim/`, 지금 머리의 3차원 계산과 머리 덮개 계산) |
+| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 출력 부품 CAD · STL · G-code(Bambu Lab X1C), 조립 순서 · 배선표 · 조립 영상(`hardware/`), 시뮬레이션 코드 · 계획서 · 결과(`simulation/`, 지금 머리의 3차원 계산과 머리 덮개 계산) |
 | [ai](https://github.com/DeteCam/ai) | 카메라 판별, 3차원 방향 · 위치 추정(두 편파), 신뢰도, 다가가 재기의 다음 자리 · 멈춤 규칙 |
 | [app](https://github.com/DeteCam/app) | 스마트폰 앱: 수신기 조종, 다가가 재기 안내, 수신기 자리 · 방향 재기(AR), AR 표시 |
 | [receiver-legacy](https://github.com/DeteCam/receiver-legacy) | 예전 돌판 수신기. 비교 기준으로만 쓴다 |
 
-시뮬레이션 숫자는 모두 계산값이며 설계를 고르는 근거로만 쓴다. 3차원 위치 · 다가가 재기 · 머리 판정의 근거 표는 [receiver의 3차원 최선 구조 결과](https://github.com/DeteCam/receiver/blob/main/sim/3차원-최선-구조-결과.md)(12-01), 머리 덮개의 영향은 [머리 덮개 결과](https://github.com/DeteCam/receiver/blob/main/sim/머리-덮개-결과.md)(12-08)에 있다. 그 전 계산(11-24 ~ 11-30)의 코드와 문서는 2026-12-13에 지웠고, 남은 결론과 마지막 커밋은 [시뮬레이션 기록](https://github.com/DeteCam/receiver/blob/main/sim/README.md) 1절에 있다.
+시뮬레이션 숫자는 모두 계산값이며 설계를 고르는 근거로만 쓴다. 3차원 위치 · 다가가 재기 · 머리 판정의 근거 표는 [receiver의 3차원 최선 구조 결과](https://github.com/DeteCam/receiver/blob/main/simulation/3차원_최선_구조_결과.md)(12-01), 머리 덮개의 영향은 [머리 덮개 결과](https://github.com/DeteCam/receiver/blob/main/simulation/머리_덮개_결과.md)(12-08)에 있다. 그 전 계산(11-24 ~ 11-30)의 코드와 문서는 2026-12-13에 지웠고, 남은 결론과 마지막 커밋은 [시뮬레이션 기록](https://github.com/DeteCam/receiver/blob/main/simulation/README.md) 1절에 있다.
