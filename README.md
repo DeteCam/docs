@@ -23,7 +23,7 @@
 ## 저장소
 | 저장소 | 내용 |
 |---|---|
-| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 출력 부품 CAD · STL · G-code(Bambu Lab X1C), 조립 순서 · 배선표 · 조립 영상(`hardware/`), 시뮬레이션 코드 · 계획서 · 결과(`simulation/`, 지금 머리의 3차원 계산과 머리 덮개 계산) |
+| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 출력 부품 CAD · STL · G-code(Bambu Lab X1C), 조립 순서 · 배선표 · 회로 설계 · 조립 영상(`hardware/`), 시뮬레이션 코드 · 계획서 · 결과(`simulation/`, 지금 머리의 3차원 계산과 머리 덮개 계산) |
 | [ai](https://github.com/DeteCam/ai) | 카메라 판별, 3차원 방향 · 위치 추정(두 편파), 신뢰도, 다가가 재기의 다음 자리 · 멈춤 규칙 |
 | [app](https://github.com/DeteCam/app) | 스마트폰 앱: 수신기 조종, 다가가 재기 안내, 수신기 자리 · 방향 재기(AR), AR 표시 |
 | [receiver-legacy](https://github.com/DeteCam/receiver-legacy) | 예전 돌판 수신기. 비교 기준으로만 쓴다 |
