@@ -2,6 +2,8 @@
 
 > **이 문서의 자리.** 2026-11-26 저녁에 쓴 조사 보고서다(맨 위 덧붙임은 같은 날 19시, 끝의 '정할 일' 표는 11-27). 숫자는 모두 시뮬레이션 계산값이나 문서 · 사례 조사이며 실측이 아니다. 그 뒤에 바뀐 설계(안테나 케이블 배선, 스위치–패킷 짝짓기 등)는 [`현재_방향.md`](../현재_방향.md)와 [`인수인계.md`](../인수인계.md)가 맞다. 이 보고서가 가리키는 receiver의 계산 문서와 계획서는 2026-12-13에 저장소를 정리하며 지웠고, 링크는 지우기 직전 커밋 `f446f4a`를 가리킨다. 2026-12-19에 바깥 AX210 CSI 검증 글을 따지며 표 9 · 11에 근거를 보탰고(괄호 안 "2026-12-19 보탬"), 이 문서에만 있던 첫날 점검은 receiver [PLAN-002](https://github.com/DeteCam/receiver/blob/main/specs/002-switch-ring-receiver/plan.md) 2절 2 · 4 · 7번으로 옮겼다([판정 기록](../바깥_검토_대응_기록.md)). 2026-12-22에 바깥 AX210 비연결 CSI 보고서를 따지며 체인 순서 문단에 덧붙임을 달았다.
 
+> **덧붙임 (2026-12-22) — USB 2.0 설정.** 아래 호환성 표의 "캐리어 보드 ↔ OS 설정" 줄은 USB 2.0을 켜려면 `dtoverlay=dwc2,dr_mode=host`가 필요하다고 적었다. 제조사 문서를 다시 보니 절반만 맞다. CM4의 펌웨어 기본값으로는 꺼져 있지만(CM4 데이터시트 2.4절), Raspberry Pi OS는 `/boot/firmware/config.txt`의 `[cm4]`에 `otg_mode=1`을 넣어 두어 처음부터 켜져 있다([Raspberry Pi 문서의 `otg_mode`](https://www.raspberrypi.com/documentation/computers/config_txt.html), 확인됨(문서). 우리 이미지와 보드에서 본 것은 아니다). `lsusb`에 Pico가 보이지 않을 때 그 줄이 있는지 보고, 없으면 `otg_mode=1`이나 `dtoverlay=dwc2,dr_mode=host` 가운데 하나만 넣는다. 지금 절차는 receiver [회로 설계](https://github.com/DeteCam/receiver/blob/main/hardware/회로_설계.md) 6.2절에 있다.
+
 > **덧붙임 (2026-11-26 19시 15분) — 이 보고서를 쓴 뒤 같은 날 저녁에 끝난 계산.** 아래 본문은 18시 12분 메모 기준이라 "기준선을 넘는 조합이 나오지 않았다"고 적혀 있다. 그 뒤 계산에서 달라진 것은 다음과 같다(모두 시뮬레이션(계산값), 2.4 GHz. 전체 표는 [receiver `sim/실제-방-시뮬레이션-결과.md`](https://github.com/DeteCam/receiver/blob/f446f4a/sim/실제-방-시뮬레이션-결과.md)).
 >
 > - **한 번 잰 방향은 여전히 기준선 밖이다.** 묶음 A 13.8°, 따로 떼어 둔 묶음 B 16.3°, 새로 만든 묶음 C 14.0°(평균).
