@@ -3,7 +3,7 @@
 > **이 문서로 알 수 있는 것**: 서버가 왜 있고 무엇을 맡는지, 어떤 기술로 언제까지 무엇을 만드는지.
 > **상태**: 2026-12-23 기준 설계만 있고 코드는 없다. 구현을 시작할 때 새 저장소 `DeteCam/server`를 만들고 그 안에 `backend`와 `web` 폴더를 둔다.
 
-기준은 [AGENTS.md](../../AGENTS.md)와 [시스템 스펙](../000-system/spec.md)이다. 앱이 서버와 주고받는 일은 [앱 SPEC-003](https://github.com/DeteCam/app/blob/main/specs/003-server-sync/spec.md)에 있다. 저장하는 값은 앱이 수신기에서 받은 그대로다. 그래서 열 이름과 단위는 [앱 ↔ 수신기 API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md)(초안)과 글자까지 같다.
+만드는 구조와 순서는 [plan.md](plan.md)에, 할 일은 [tasks.md](tasks.md)에 있다. 기준은 [AGENTS.md](../../AGENTS.md)와 [시스템 스펙](../000-system/spec.md)이다. 앱이 서버와 주고받는 일은 [앱 SPEC-003](https://github.com/DeteCam/app/blob/main/specs/003-server-sync/spec.md)에 있다. 저장하는 값은 앱이 수신기에서 받은 그대로다. 그래서 열 이름과 단위는 [앱 ↔ 수신기 API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md)(초안)와 글자까지 같다. 아래에서 "계약"은 이 필드 문서와 [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md)을 함께 이르는 말이다.
 
 ## 1. 한눈에 보기
 
@@ -29,13 +29,13 @@
 [웹 관리 화면 React] ──HTTPS──────────────────────────────────── (백엔드로)
 ```
 
-기술은 학교에 낸 계획서에 적은 그대로 쓴다.
+기술은 학교에 낸 계획서에 적은 그대로 쓴다. 계획서에 버전은 없다. Spring Boot는 4를 쓴다. 3의 무료 보안 수정은 [2026-06-25의 3.5.16](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/)으로 끝났다.
 
 | 부분 | 기술 | 맡는 일 | 필요한 이유 |
 |---|---|---|---|
 | 폰 앱 | Kotlin, ARCore, Room, WorkManager | 측정 조종, AR 표시, 기록 올리기 | 기록을 폰에 먼저 저장해 인터넷이 없어도 점검이 끝난다 |
 | 웹 관리 화면 | React + TypeScript | 점검 이력과 결과 보기 | 앱을 깔지 않은 관리자도 큰 화면으로 본다 |
-| 백엔드 | Spring Boot 3(Java 21) | 로그인, 기록 받기와 조회, 모델 배포 | 로그인 · DB 연결 · API 문서를 한 틀에서 만든다 |
+| 백엔드 | Spring Boot 4(Java 21) | 로그인, 기록 받기와 조회, 모델 배포 | 로그인 · DB 연결 · API 문서를 한 틀에서 만든다 |
 | DB | PostgreSQL 16(AWS RDS) | 방 · 점검 · 자리 · 추정 저장 | 방, 점검, 자리가 서로 이어진 자료라 관계형이 맞는다 |
 | 파일 저장소 | AWS S3 | 방 윤곽과 모델 파일 저장 | 큰 파일을 DB에 넣지 않는다 |
 | 서버 컴퓨터 | AWS EC2 1대 | Docker로 백엔드 실행 | 폰과 웹이 어디서나 접속한다. 한 대로 시작해 비용과 관리할 것을 줄인다 |
@@ -52,15 +52,16 @@
 | 구분 | 1차(2026-12 ~ 2027-02, 로컬 Docker) | 2차(2027-03, AWS 배포 때) | 나중 |
 |---|---|---|---|
 | AWS | 배포 때 쓸 자원: EC2 1대, RDS 1대, S3 버킷 1개 | 1차 결과를 올린다 | ECS Fargate, FCM 알림, CloudWatch 경보 |
+| 파일 | 방 윤곽을 서버 컴퓨터의 폴더에 둔다 | 방 윤곽과 모델 파일을 S3에 둔다 | |
 | 백엔드 | 로그인, 점검 올리기와 조회 | 모델 등록부와 파일 내려받기 | 갱신 토큰, 열람자 역할, 기관 단위 접근 제한 |
 | DB | 표 7개 | `model_release`, `calibration`을 더해 9개 | 표 5개를 더해 14개 |
 | 웹 | 로그인, 점검 목록, 점검 상세 | | PDF 보고서, 모델 승인 화면, 따로 배포 |
 | 앱 연동 | 점검 1건 올리기 | 최신 모델 정보 받기 | 20회 끊김 시험, 제조사 표 받기 |
 
-- **첫 목표**는 점검 1건을 끝까지 보내 보는 것이다. Raspberry Pi 4B가 수신기를 흉내 내고, 폰 앱을 거쳐 로컬 Docker 서버까지 잇는다.
+- **첫 목표**는 점검 1건을 끝까지 보내 보는 것이다. Raspberry Pi 4B에서 돌리는 가짜 수신기, 폰 앱, 로컬 Docker 서버를 잇는다.
 - **점검 상세 화면**은 측정 자리와 추정 위치를 방 평면 그림에 그린다. 보고서는 이 화면을 브라우저에서 인쇄해 대신한다.
 - **CloudFront**를 HTTPS용으로 쓸지는 배포할 때 고른다. 백엔드 부하 시험(k6)은 나중 범위다.
-- **수신기로 넘기는 것은 판별 모델뿐이다.** 안테나 보정표는 수신기에서 만들고 수신기에 둔다. 수신기는 상태에 보정표의 버전과 sha256만 알린다. 보정표 사본을 서버에 보관할지는 정하지 않았다.
+- **수신기로 넘기는 것은 판별 모델뿐이다.** 안테나 보정표는 수신기에서 만들고 수신기에 둔다. 수신기는 상태에 가진 보정표의 목록(대역, 채널, 놓는 면, 버전, sha256)만 알린다. 보정표 사본을 서버에 보관할지는 정하지 않았다.
 
 ### 일정
 
@@ -157,25 +158,31 @@ device_obs   id, inspection_id, device_id, band, channel, oui, mac_hash, pps, fe
              camera_prob, judged, reasons(json), csi_available, measurements(json)
 estimate     id, device_obs_id, x, y, z, azimuth, elevation, from_spot, zone(json), map_spread_m,
              confidence, suspect_desks(json), method_ver
-calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없음), channel_set, s3_key, sha256
+calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없음), channels(json), s3_key, sha256
 ```
 
 **열마다 어디서 오나.** 수신기의 답이 계약의 이름 그대로 들어온다. 길이는 m, 각도는 도(°)다.
 
-| 열 | 계약의 필드 |
+| 열 | 어디서 오나 |
 |---|---|
 | `receiver`의 serial, firmware | `GET /status`의 같은 이름. firmware에는 `daemon`과 `pico`의 버전이 있다 |
+| `receiver`의 hw_rev | 관리자가 적는다 |
+| `room`의 name | 사용자가 앱에서 적는다 |
 | `room`의 space, size | `PUT /room`의 같은 이름. space는 `exam`, `lodging`, `toilet`, `changing`, `bath` 다섯 가지다 |
 | `inspection`의 id, started_at | `POST /inspection`의 `inspection_id`, `phone_time_ms` |
-| `inspection`의 model, calibration | `GET /status`의 같은 이름. 어느 판으로 쟀는지 남긴다 |
-| `inspection`의 outline_s3_key | `PUT /room`의 `planes`, `furniture_tops`, `wall_spots`를 담은 파일. 책상 후보 `desks`는 넣지 않는다(R10) |
-| `spot`의 seq부터 surface까지 | `POST /spots`의 같은 이름. pose_error에는 `xy`, `z`, `yaw`, `tilt`가 있다 |
+| `inspection`의 ended_at, status | 앱이 점검을 마칠 때 보낸다. status는 `open`(진행 중), `done`(마침), `aborted`(그만둠)다 |
+| `inspection`의 bands | 잰 기기의 `band`를 모은 것 |
+| `inspection`의 model, calibration | `GET /status`의 같은 이름. 어느 판으로 쟀는지 남긴다. calibration은 목록이다 |
+| `inspection`의 outline_s3_key | `PUT /room`의 `planes`, `furniture_tops`, `wall_spots`, `obstacles`를 담은 파일의 이름. 책상 후보 `desks`는 넣지 않는다(R10) |
+| `spot`의 seq부터 surface까지 | `POST /spots`의 같은 이름. `/calibrate`를 했으면 yaw는 그 답의 값이다 |
 | `device_obs`의 device_id부터 csi_available까지 | `GET /devices`의 같은 이름 |
 | `device_obs`의 measurements | 자리마다 잰 결과의 목록. `GET /measure/{id}`의 답에서 `eta_s`만 뺀다 |
-| `estimate`의 x부터 method_ver까지 | `GET /result`의 같은 이름 |
+| `estimate`의 x부터 method_ver까지 | `GET /result`의 같은 이름. suspect_desks는 순위대로 여덟 곳까지다 |
+| `calibration`의 version, band, surface, channels, sha256 | `GET /status`의 `calibration` 목록(2차) |
 
 - 신뢰도 `confidence`는 `high`와 `low` 두 값이고, 추정기가 정한다. `method_ver`는 위치를 계산한 추정기의 버전이다. 둘 다 서버가 만들지 않는다.
 - measurements에는 실패한 측정도 넣는다. 실패를 빼고 성능을 적지 않기 위해서다.
+- outline_s3_key의 파일은 1차에는 서버 컴퓨터의 폴더에, 2차부터 S3에 둔다. 열에는 두 경우 모두 파일 이름을 적는다.
 - 방 윤곽을 점검마다 두는 이유는 좌표다. AR 좌표의 원점이 점검마다 달라, 자리와 의심 구역은 그 점검의 윤곽 위에만 그릴 수 있다.
 - 2차에서 `model_release` 표를 만들면 `inspection`에 `model_release_id`를 더해 잇는다.
 - 안내에만 쓰는 값(`advice`, `/next`의 답)과 수신기의 상태 값은 저장하지 않는다.
@@ -202,8 +209,10 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 | 주소 | 방법 | 하는 일 | 범위 |
 |---|---|---|---|
 | `/auth/login` | POST | 로그인 | 1차 |
-| `/inspections` | POST | 점검 만들기 | 1차 |
+| `/rooms` | POST · GET | 방 만들기, 방 목록 | 1차 |
+| `/inspections` | POST · GET | 점검 만들기, 점검 목록 | 1차 |
 | `/inspections/{id}` | PUT · GET | 점검 마치기, 조회 | 1차 |
+| `/inspections/{id}/outline` | PUT · GET | 방 윤곽 파일 올리기와 받기 | 1차 |
 | `/inspections/{id}/spots` · `/observations` · `/estimates` | POST | 자리, 관측 기기, 추정을 묶어서 올리기 | 1차 |
 | `/models/latest?kind=classifier` | GET | 승인된 최신 모델 정보와 내려받을 주소 | 2차 |
 | `/auth/refresh` | POST | 토큰 갱신 | 나중 |
@@ -214,7 +223,9 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 | `/rooms/{id}/inspections` | GET | 같은 방의 점검 이력 | 구현할 때 정함 |
 | `/admin/models` · `/admin/calibrations` · `/admin/users` | POST · PATCH | 모델 올리기와 승인, 보정표 등록, 계정 관리 | 구현할 때 정함 |
 
+- **앱이 올리는 차례**: 방을 고르거나 만들고(`/rooms`), 점검을 만들고, 방 윤곽과 자리 · 관측 기기 · 추정을 올린 뒤 점검을 마친다.
 - 점검 번호는 폰이 만든 UUID다. 수신기에 보낸 `inspection_id`와 같다. 같은 요청을 두 번 보내도 결과가 같다.
+- 점검 목록은 부르는 사람이 볼 수 있는 점검만 준다(NFR-2).
 - 점검 하나 안에서 기기는 `device_id`로, 자리는 `seq`로 가리킨다. 폰은 서버의 id를 몰라도 추정을 올릴 수 있다.
 - 폰은 기록을 먼저 폰 안의 DB에 쓰고 "보낼 목록"에 넣는다. 인터넷이 되면 WorkManager가 순서대로 보낸다.
 - 응답 형식과 오류 코드는 서버 저장소의 OpenAPI 문서로 고정한다.
@@ -222,5 +233,5 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 ## 9. 범위 밖
 
 - 측정 중에 CSI를 서버로 실시간 전송하기. 인터넷이 없는 현장이 있고 개인정보 문제도 있다.
-- 서버에서 위치를 다시 계산하기. 위치 계산은 수신기와 폰에서 끝낸다.
+- 서버에서 위치를 다시 계산하기. 위치 계산은 수신기에서 끝낸다.
 - 결제와 여러 언어 지원.
