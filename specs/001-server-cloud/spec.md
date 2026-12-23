@@ -42,7 +42,7 @@
 
 - 백엔드는 Spring Security(JWT 로그인)와 Spring Data JPA를 쓴다. API 문서는 OpenAPI로 만들고, 앱과 웹이 같은 문서에서 코드를 만든다.
 - 웹 화면을 빌드한 파일은 처음에는 Spring Boot가 함께 내보낸다. 따로 배포할 것을 하나 줄이기 위해서다.
-- 모델 파일 형식은 한 가지로 둔다. ONNX를 제안한다. 얕은 경사 부스팅 모델이 ONNX로 바뀌는지는 확인하지 않았다.
+- 모델 파일의 형식은 결정 트리를 그대로 적은 JSON 하나다. 정한 이유는 [ai SPEC-001](https://github.com/DeteCam/ai/blob/main/specs/001-camera-classifier/spec.md) 4절에 있다. 서버는 파일의 내용을 읽지 않고 크기(512 kB까지)와 sha256만 본다.
 - 학습은 서버가 아니라 노트북과 Colab에서 한다. 서버에는 학습이 끝난 모델만 올린다.
 
 ## 3. 만드는 순서

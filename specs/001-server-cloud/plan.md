@@ -87,4 +87,3 @@ V6은 [AGENTS.md](../../AGENTS.md) 7장의 마지막 검증 단계다. 서버는
 - **첫 계정을 만드는 방법.** 1차에는 가입 화면이 없다.
 - **방 윤곽 파일의 형식.** `planes`, `furniture_tops`, `wall_spots`, `obstacles`를 `/room`의 이름 그대로 담는다. 파일로 묶는 방법만 정한다.
 - **HTTPS를 어디서 받을지.** CloudFront를 쓸지는 배포할 때 고른다.
-- **판별 모델의 형식.** ONNX를 제안한다. 지금 모델이 ONNX로 바뀌는지는 확인하지 않았다.
