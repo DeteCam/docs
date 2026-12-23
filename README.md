@@ -50,6 +50,7 @@ DeteCam은 방에 숨겨진 Wi-Fi 카메라를 찾아 **3차원 위치를 스마
 | CSI 수집 | 공개 프로그램과 드라이버를 우리 보드에 맞게 고친 첫 판. PC 시험을 통과 | 보드가 오면 첫 관문 시험 |
 | 위치 추정 | 시뮬레이션으로 방식을 고름. 놓을 수 있는 자리만 쓴 계산도 끝남 | 계산 시간 재기, 화장실 칸막이를 방 지도에 넣어 보기 |
 | 카메라 판별 | 공개 데이터로 기준선을 만듦. 목표에는 못 미침 | 실제 기기 신호 모으기 |
+| 수신기 프로그램(데몬) | 앱과 이야기하는 부분과 가짜 수신기를 만듦. 가상 블루투스에서만 확인 | 실제 폰에 붙여 보기, 재는 부분 만들기 |
 | 앱 · 서버 | 명세와 통신 약속만 있음 | 가짜 수신기로 점검 한 건을 끝까지 잇기 |
 | 실측 성능 | 없음 | 조립 뒤 빈 방부터 측정 |
 
@@ -60,7 +61,7 @@ CSI(채널 상태 정보)는 Wi-Fi 카드가 신호마다 재는 세기와 위�
 **가장 먼저 할 세 가지**
 
 1. 보드가 오면 AX210 카드가 카메라 신호에서 두 단자의 CSI를 내주는지부터 봅니다. 이것이 안 되면 나머지가 소용없어 첫 관문이라고 부릅니다(U5).
-2. 보드를 기다리는 동안 부품 없이 할 수 있는 코드 일을 합니다. Pico 펌웨어를 실물에서 시험하고, 가짜 수신기를 만들고, CSI 소프트웨어를 측정 프로그램에 잇습니다.
+2. 보드를 기다리는 동안 부품 없이 할 수 있는 코드 일을 합니다. Pico 펌웨어를 실물에서 시험하고, 가짜 수신기를 실제 폰에 붙여 보고, CSI 소프트웨어를 데몬에 잇습니다.
 3. Raspberry Pi 4B에서 위치 계산이 얼마나 걸리는지 잽니다(U30). 목표는 한 자리에 5초인데, PC의 코어 하나로도 네 자리에 10 ~ 84초가 걸렸습니다.
 
 자세한 순서와 이유는 [할_일.md](할_일.md)에 있습니다.
@@ -73,7 +74,7 @@ CSI(채널 상태 정보)는 Wi-Fi 카드가 신호마다 재는 세기와 위�
 | 새 팀원 | 이 문서, [AGENTS.md](AGENTS.md), [할_일.md](할_일.md), [design/결정과_근거.md](design/결정과_근거.md), 맡은 저장소의 README |
 | AI 에이전트 | 이 문서, [AGENTS.md](AGENTS.md), [할_일.md](할_일.md), [design/결정과_근거.md](design/결정과_근거.md), 맡은 스펙 |
 | 조립하는 사람 | [구매_부품_목록.md](구매_부품_목록.md), [출력 안내](https://github.com/DeteCam/receiver/blob/main/hardware/cad/print/README.md), [조립 순서](https://github.com/DeteCam/receiver/blob/main/hardware/조립_순서.md), [처음 켜기와 점검](https://github.com/DeteCam/receiver/blob/main/hardware/처음_켜기와_점검.md) |
-| 앱 개발자 | [app README](https://github.com/DeteCam/app/blob/main/README.md), [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md), [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md), [앱 계획](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/plan.md), [앱 할 일](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/tasks.md) |
+| 앱 개발자 | [app README](https://github.com/DeteCam/app/blob/main/README.md), [가짜 수신기 켜기](https://github.com/DeteCam/receiver/blob/main/daemon/README.md), [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md), [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md), [앱 계획](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/plan.md), [앱 할 일](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/tasks.md) |
 | 서버 · 웹 개발자 | [서버 스펙](specs/001-server-cloud/spec.md), [서버 계획](specs/001-server-cloud/plan.md), [서버 할 일](specs/001-server-cloud/tasks.md), [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md) |
 | AI · 위치 추정 개발자 | [ai README](https://github.com/DeteCam/ai/blob/main/README.md), [알고리즘 설계](https://github.com/DeteCam/ai/blob/main/docs/알고리즘_설계.md), [위치 추정 계산 결과](https://github.com/DeteCam/receiver/blob/main/simulation/결과_위치_추정.md) |
 
@@ -84,7 +85,7 @@ CSI(채널 상태 정보)는 Wi-Fi 카드가 신호마다 재는 세기와 위�
 | 저장소 | 담는 것 |
 |---|---|
 | docs (여기) | 목표와 규칙, 설계의 이유, 위험, 할 일, 부품 목록, 조사 |
-| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 회로 · 배선 · 조립, 3D 출력 파일, 펌웨어, CSI 소프트웨어, 시뮬레이션 |
+| [receiver](https://github.com/DeteCam/receiver) | 수신기 스펙, 회로 · 배선 · 조립, 3D 출력 파일, 펌웨어, CSI 소프트웨어, 데몬과 가짜 수신기, 시뮬레이션 |
 | [ai](https://github.com/DeteCam/ai) | 카메라 판별, 방향 · 위치 추정 |
 | [app](https://github.com/DeteCam/app) | 스마트폰 앱, 앱과 수신기의 API 계약 |
 | [receiver-legacy](https://github.com/DeteCam/receiver-legacy) (비공개, 보관) | 예전 돌판 수신기. 비교 기준으로만 쓰고 고치지 않습니다 |
