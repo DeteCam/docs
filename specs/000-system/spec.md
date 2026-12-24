@@ -18,7 +18,7 @@
 | 수신기 1기 | 안테나 16개로 카메라 신호의 위상을 잰다 | [receiver](https://github.com/DeteCam/receiver) |
 | 판별과 추정 | 카메라를 고르고, 반사까지 계산해 3차원 위치를 낸다 | [ai](https://github.com/DeteCam/ai) |
 | 앱 | 방 지도 만들기, 수신기 조종, 다음 자리 안내, AR 표시 | [app](https://github.com/DeteCam/app) |
-| 서버와 웹 | 점검 기록 보관, 판별 모델 배포, 관리 화면 | `server`(구현할 때 만듦) |
+| 서버와 웹 | 점검 기록 보관, 판별 모델 배포, 관리 화면 | [server](https://github.com/DeteCam/server) |
 
 - **수신기**는 지름 12 cm 원에 필름 안테나 16개를 두 단으로 달고 가운데에 기준 안테나를 세운다. 전자 스위치가 안테나를 하나씩 골라 Intel AX210 카드로 보낸다. 머리는 −40° · 0° · +40° 세 자세로 끄덕인다. 자세한 요구사항은 [수신기 스펙](https://github.com/DeteCam/receiver/blob/main/specs/002-switch-ring-receiver/spec.md)에 있다.
 - **판별과 추정**은 수신기 안의 Raspberry Pi CM4에서 돌린다. 여러 자리의 결과를 합치고, 믿을 만한지 판정하고, 다음에 잴 자리를 고른다.

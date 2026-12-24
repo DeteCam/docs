@@ -1,7 +1,7 @@
 # SPEC-001: 서버 · DB · 클라우드
 
 > **이 문서로 알 수 있는 것**: 서버가 왜 있고 무엇을 맡는지, 어떤 기술로 언제까지 무엇을 만드는지.
-> **상태**: 2026-12-23 기준 설계만 있고 코드는 없다. 구현을 시작할 때 새 저장소 `DeteCam/server`를 만들고 그 안에 `backend`와 `web` 폴더를 둔다.
+> **상태**: 2026-12-24 기준 1차 기능을 만들어 [server](https://github.com/DeteCam/server) 저장소에 올렸다. 앱과는 아직 잇지 않았고, 2차는 시작하지 않았다.
 
 만드는 구조와 순서는 [plan.md](plan.md)에, 할 일은 [tasks.md](tasks.md)에 있다. 기준은 [AGENTS.md](../../AGENTS.md)와 [시스템 스펙](../000-system/spec.md)이다. 앱이 서버와 주고받는 일은 [앱 SPEC-003](https://github.com/DeteCam/app/blob/main/specs/003-server-sync/spec.md)에 있다. 저장하는 값은 앱이 수신기에서 받은 그대로다. 그래서 열 이름과 단위는 [앱 ↔ 수신기 API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md)(초안)와 글자까지 같다. 아래에서 "계약"은 이 필드 문서와 [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md)을 함께 이르는 말이다.
 

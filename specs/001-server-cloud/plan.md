@@ -1,7 +1,7 @@
 # PLAN-001: 서버 · DB · 클라우드 만드는 계획
 
 > **이 문서로 알 수 있는 것**: 서버, DB, 웹 화면, AWS를 어떤 구조로, 무엇을 써서, 어떤 순서로 만드는지.
-> **상태**: 2026-12-23 기준 계획. 코드도 저장소 `DeteCam/server`도 아직 없다.
+> **상태**: 2026-12-24 기준 4절의 1 · 2 · 4 · 5단계를 만들어 [server](https://github.com/DeteCam/server) 저장소에 올렸다. 1차에서 남은 것은 3단계(앱과 잇기)다.
 
 무엇을 만들고 왜 필요한지는 [spec.md](spec.md)에, 일마다의 끝 조건은 [tasks.md](tasks.md)에, 날짜는 [할 일](../../할_일.md) 4절에 있다. 앱 쪽 계획은 [앱 계획](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/plan.md)이다.
 
@@ -15,7 +15,7 @@
 
 ## 2. 폴더 구조
 
-새 저장소 `DeteCam/server`를 만들고 아래처럼 나눈다.
+[server](https://github.com/DeteCam/server) 저장소를 아래처럼 나눈다.
 
 ```
 backend/                    Spring Boot
@@ -28,6 +28,8 @@ backend/                    Spring Boot
     model_release/          판별 모델 등록부 (2차)
   src/test/                 API 시험, 개인정보 검사
 web/                        React + TypeScript 관리 화면
+fake_inspections/           지어낸 점검 세 건과 그것을 올리는 스크립트
+privacy_check/              DB와 저장한 파일을 훑는 개인정보 검사
 docker-compose.yml          로컬에서 백엔드와 PostgreSQL을 함께 켠다
 .github/workflows/          GitHub Actions: 빌드와 시험
 ```
@@ -39,18 +41,18 @@ docker-compose.yml          로컬에서 백엔드와 PostgreSQL을 함께 켠�
 
 | 일 | 도구 | 버전 |
 |---|---|---|
-| 백엔드 | Spring Boot, Java | 4.1 이상, 21 |
-| 로그인 | Spring Security, JWT | 시작할 때 정함 |
-| DB에 읽고 쓰기 | Spring Data JPA | 시작할 때 정함 |
+| 백엔드 | Spring Boot, Java | 4.2.1, 21 |
+| 로그인 | Spring Security, JWT | 7.2.1 |
+| DB에 읽고 쓰기 | Spring Data JPA | 4.2.1 |
 | DB | PostgreSQL | 16 |
-| API 문서 | OpenAPI. 만드는 도구는 시작할 때 정함 | 시작할 때 정함 |
-| DB 표를 바꾼 기록 남기기 | 시작할 때 정함 | 시작할 때 정함 |
-| 웹 화면 | React, TypeScript | 시작할 때 정함 |
-| 로컬에서 켜기 | Docker | 시작할 때 정함 |
+| API 문서 | OpenAPI. springdoc-openapi로 만든다 | 3.3.1 |
+| DB 표를 바꾼 기록 남기기 | Flyway | 12.11.0 |
+| 웹 화면 | React, TypeScript, Vite | 19.3.1, 5.9.3, 8.4.5 |
+| 로컬에서 켜기 | Docker Compose | |
 | 자동 시험 | GitHub Actions | |
 | 배포(2차) | EC2 t4g.small 1대, RDS db.t4g.micro 1대, S3 버킷 1개 | |
 
-앱과 웹은 백엔드의 OpenAPI 문서에서 만든 코드로 서버를 부른다. 버전은 첫 커밋에서 고정하고 이 표에 적는다.
+앱과 웹은 백엔드의 OpenAPI 문서에서 만든 코드로 서버를 부른다. 버전은 첫 커밋에서 고정했다. 바꾸면 이 표도 고친다.
 
 ## 4. 만드는 순서
 
@@ -80,10 +82,11 @@ docker-compose.yml          로컬에서 백엔드와 PostgreSQL을 함께 켠�
 
 V6은 [AGENTS.md](../../AGENTS.md) 7장의 마지막 검증 단계다. 서버는 위치 정확도(G2, G4)의 합격과 상관이 없다.
 
-## 6. 시작할 때 정할 것
+## 6. 정한 것과 남은 것
 
-- **Spring Boot 4의 세부 버전.** 4.1부터 고른다. 세부 버전마다 무료 지원이 [적어도 12개월](https://github.com/spring-projects/spring-boot/wiki/Supported-Versions)이므로, 최종 시연(2027-06)까지 지원되는지 [지원 표](https://spring.io/projects/spring-boot#support)에서 보고 고정한다.
-- **처음 보는 수신기를 등록하는 방법.** 앱이 올린 `serial`로 행을 새로 만들지, 관리자가 먼저 등록할지다. `hw_rev`는 관리자가 적는다.
-- **첫 계정을 만드는 방법.** 1차에는 가입 화면이 없다.
-- **방 윤곽 파일의 형식.** `planes`, `furniture_tops`, `wall_spots`, `obstacles`를 `/room`의 이름 그대로 담는다. 파일로 묶는 방법만 정한다.
+Spring Boot의 세부 버전, 처음 보는 수신기를 등록하는 방법, 첫 계정을 만드는 방법, 방 윤곽 파일의 형식은 만들면서 정했다. 고른 것과 이유는 [server README](https://github.com/DeteCam/server/blob/main/README.md) 6절에 있다.
+
+아직 정하지 않은 것은 둘이다.
+
 - **HTTPS를 어디서 받을지.** CloudFront를 쓸지는 배포할 때 고른다.
+- **`hw_rev`를 적는 방법.** 관리자가 적기로 했지만 적는 화면이 아직 없다. 지금은 비워 둔다.
