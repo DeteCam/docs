@@ -180,6 +180,7 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 | `estimate`의 x부터 method_ver까지 | `GET /result`의 같은 이름. suspect_desks는 순위대로 여덟 곳까지다 |
 | `calibration`의 version, band, surface, channels, sha256 | `GET /status`의 `calibration` 목록(2차) |
 
+- 시각은 모두 1970년부터의 밀리초로 받는다. ended_at은 started_at보다 앞설 수 없다.
 - 신뢰도 `confidence`는 `high`와 `low` 두 값이고, 추정기가 정한다. `method_ver`는 위치를 계산한 추정기의 버전이다. 둘 다 서버가 만들지 않는다.
 - measurements에는 실패한 측정도 넣는다. 실패를 빼고 성능을 적지 않기 위해서다.
 - outline_s3_key의 파일은 1차에는 서버 컴퓨터의 폴더에, 2차부터 S3에 둔다. 열에는 두 경우 모두 파일 이름을 적는다.
@@ -197,7 +198,9 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 
 - **올리지 않는 것**: CSI 원본, 패킷 캡처, 다른 사람 기기의 MAC 주소 원본, 영상과 사진. 사용자가 고른 증거 사진만 동의를 받고 올릴 수 있다.
 - **MAC 주소**는 두 가지만 남긴다. 제조사를 뜻하는 앞 3바이트 `oui`와, 점검마다 새로 만든 임의의 값(소금값)을 섞은 해시 `mac_hash`다. 해시는 수신기가 만들고, 소금값은 점검이 끝나면 수신기에서 지운다. MAC 원본과 소금값은 폰에도 서버에도 오지 않는다. 그래서 같은 점검 안에서만 같은 기기를 묶을 수 있다.
-- **통신**은 HTTPS만 쓴다. 로그인은 JWT 접근 토큰으로 한다.
+- **통신**은 HTTPS만 쓴다. 로그인은 JWT 접근 토큰으로 한다. 1차의 로컬 서버에는 아직 HTTPS가 없으므로 인터넷에 열지 않는다.
+- **접속 범위**는 처음에 서버를 켠 컴퓨터 하나(127.0.0.1)다. 예시 비밀번호가 저장소에 공개되어 있기 때문이다. 폰에서 붙으려면 주소를 열고 비밀값을 새로 만든다. 예시 값을 그대로 두고 열면 서버가 켜지지 않는다. 바꾸는 법은 [server README](https://github.com/DeteCam/server/blob/main/README.md) 1절에 있다.
+- **로그인 시도**는 같은 계정과 접속 주소에서 5분에 10번까지 받는다. 맞으면 처음부터 다시 센다. 넘으면 비밀번호가 맞아도 5분이 지날 때까지 거절한다. 비밀번호를 끝없이 넣어 보지 못하게 하려는 것이다.
 - **토큰 수명**은 1차에서 24시간으로 둔다(시작값). 15분으로 두면 점검을 올릴 때마다 다시 로그인해야 하기 때문이다. 갱신 토큰(14일)을 넣을 때 접근 토큰을 15분으로 줄인다.
 - **시험장 기록**에는 좌석 정보가 없다(R10). 의심 책상은 그 점검의 AR 좌표로만 남는다.
 - **보관 기간**은 기본 1년이다. 기관 관리자가 먼저 지울 수 있고, 지운 사실은 감사 기록에 남는다.
@@ -210,7 +213,7 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 |---|---|---|---|
 | `/auth/login` | POST | 로그인 | 1차 |
 | `/rooms` | POST · GET | 방 만들기, 방 목록 | 1차 |
-| `/inspections` | POST · GET | 점검 만들기, 점검 목록 | 1차 |
+| `/inspections` | POST · GET | 점검 만들기, 점검 목록. `room_id`를 붙이면 그 방의 이력만 준다 | 1차 |
 | `/inspections/{id}` | PUT · GET | 점검 마치기, 조회 | 1차 |
 | `/inspections/{id}/outline` | PUT · GET | 방 윤곽 파일 올리기와 받기 | 1차 |
 | `/inspections/{id}/spots` · `/observations` · `/estimates` | POST | 자리, 관측 기기, 추정을 묶어서 올리기 | 1차 |
@@ -220,15 +223,27 @@ calibration  id, receiver_id, version, band, surface, cover(덮개 있음 / 없�
 | `/receivers/{serial}/calibration/latest` | GET | 그 수신기의 최신 보정표 정보와 내려받을 주소 | 나중 |
 | `/inspections/{id}/report` | GET | 보고서 PDF | 나중 |
 | `/estimates/{id}/finding` | POST | 사용자가 확인한 결과 | 구현할 때 정함 |
-| `/rooms/{id}/inspections` | GET | 같은 방의 점검 이력 | 구현할 때 정함 |
 | `/admin/models` · `/admin/calibrations` · `/admin/users` | POST · PATCH | 모델 올리기와 승인, 보정표 등록, 계정 관리 | 구현할 때 정함 |
 
 - **앱이 올리는 차례**: 방을 고르거나 만들고(`/rooms`), 점검을 만들고, 방 윤곽과 자리 · 관측 기기 · 추정을 올린 뒤 점검을 마친다.
+- **빼고 보낼 것**: 수신기의 답에서 `eta_s`(측정), `advice`(추정), `desks`(방)는 뺀다. 서버는 모르는 필드가 하나라도 있으면 거절한다. MAC 원본이나 좌석 정보가 실수로 들어오지 않게 하려는 것이다.
 - 점검 번호는 폰이 만든 UUID다. 수신기에 보낸 `inspection_id`와 같다. 같은 요청을 두 번 보내도 결과가 같다.
-- 점검 목록은 부르는 사람이 볼 수 있는 점검만 준다(NFR-2).
+- **방에는 폰이 만든 번호가 없다.** 그래서 이름, 공간, 크기가 모두 같으면 같은 방으로 본다. 폰으로 잰 크기는 잴 때마다 조금 다르다. 다시 점검하는 방은 앱이 `GET /rooms`의 목록에서 고르게 해야 이력이 한 방에 모인다.
+- 점검 목록은 부르는 사람이 볼 수 있는 점검만 준다(NFR-2). 방 목록은 아직 로그인한 모두에게 모든 방을 준다. 이것을 줄이는 일은 [tasks.md](tasks.md) 2절에 있다.
 - 점검 하나 안에서 기기는 `device_id`로, 자리는 `seq`로 가리킨다. 폰은 서버의 id를 몰라도 추정을 올릴 수 있다.
 - 폰은 기록을 먼저 폰 안의 DB에 쓰고 "보낼 목록"에 넣는다. 인터넷이 되면 WorkManager가 순서대로 보낸다.
-- 응답 형식과 오류 코드는 서버 저장소의 OpenAPI 문서로 고정한다.
+- 요청과 답의 꼴은 서버 저장소의 OpenAPI 문서 [`openapi.json`](https://github.com/DeteCam/server/blob/main/openapi.json)으로 고정한다. 서버가 실제로 받는 것과 다르면 자동 시험이 깨진다.
+
+**거절하는 때.** 오류는 수신기와 같은 꼴 `{"error": "...", "message": "..."}`로 답한다. `message`에는 어느 필드가 왜 틀렸는지 적는다. 받은 앱이 할 일은 [앱 SPEC-003](https://github.com/DeteCam/app/blob/main/specs/003-server-sync/spec.md) FR-5에 있다.
+
+| 상태 | `error` | 언제 |
+|---|---|---|
+| 400 | `bad_request` | 모르는 필드, 빠진 값, 종류가 다른 값이 있다. 먼저 올릴 자리나 기기를 올리지 않았다 |
+| 401 | `unauthorized` | 토큰이 없거나 끝났다. 로그인이면 메일이나 비밀번호가 틀렸다 |
+| 403 | `forbidden` | 다른 사람의 점검이다 |
+| 404 | `not_found` | 그런 점검이 없다. 또는 방 윤곽을 올리지 않은 점검이다 |
+| 413 | `too_large` | 요청 하나가 2 MB를 넘었다 |
+| 429 | `too_many_requests` | 로그인 시도가 5분에 10번을 넘었다 |
 
 ## 9. 범위 밖
 

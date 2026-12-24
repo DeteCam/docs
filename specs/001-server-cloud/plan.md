@@ -1,7 +1,7 @@
 # PLAN-001: 서버 · DB · 클라우드 만드는 계획
 
 > **이 문서로 알 수 있는 것**: 서버, DB, 웹 화면, AWS를 어떤 구조로, 무엇을 써서, 어떤 순서로 만드는지.
-> **상태**: 2026-12-24 기준 4절의 1 · 2 · 4 · 5단계를 만들어 [server](https://github.com/DeteCam/server) 저장소에 올렸다. 1차에서 남은 것은 3단계(앱과 잇기)다.
+> **상태**: 2026-12-24 기준 4절의 1 · 2 · 4 · 5단계를 만들어 [server](https://github.com/DeteCam/server) 저장소에 올렸다. 1차에서 남은 것은 3단계(앱과 잇기)와, 검토에서 찾은 고칠 것 셋이다.
 
 무엇을 만들고 왜 필요한지는 [spec.md](spec.md)에, 일마다의 끝 조건은 [tasks.md](tasks.md)에, 날짜는 [할 일](../../할_일.md) 4절에 있다. 앱 쪽 계획은 [앱 계획](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/plan.md)이다.
 
@@ -30,6 +30,7 @@ backend/                    Spring Boot
 web/                        React + TypeScript 관리 화면
 fake_inspections/           지어낸 점검 세 건과 그것을 올리는 스크립트
 privacy_check/              DB와 저장한 파일을 훑는 개인정보 검사
+openapi.json                API 문서. 앱과 웹이 여기서 코드를 만든다
 docker-compose.yml          로컬에서 백엔드와 PostgreSQL을 함께 켠다
 .github/workflows/          GitHub Actions: 빌드와 시험
 ```
@@ -74,7 +75,8 @@ docker-compose.yml          로컬에서 백엔드와 PostgreSQL을 함께 켠�
 
 | 무엇으로 | 무엇을 보나 |
 |---|---|
-| API 시험(GitHub Actions) | 같은 점검을 두 번 올리면 1건(FR-2), 남의 점검은 403(NFR-2), 토큰이 없으면 거절 |
+| API 시험(GitHub Actions) | 같은 점검을 두 번 올리면 1건(FR-2), 남의 점검은 403(NFR-2), 토큰이 없으면 401 |
+| 한도 시험(GitHub Actions) | 2 MB를 넘는 요청은 413, 5분 안의 열한 번째 로그인은 429 |
 | 필드 문서의 예시 값 | 올린 값을 다시 받으면 이름과 값이 그대로다 |
 | 개인정보 검사 스크립트 | DB 열과 저장한 파일에 MAC 원본, CSI, 캡처가 없다(NFR-1) |
 | 가짜 수신기와 앱 | 점검 한 건이 끝까지 간다 |
@@ -84,9 +86,10 @@ V6은 [AGENTS.md](../../AGENTS.md) 7장의 마지막 검증 단계다. 서버는
 
 ## 6. 정한 것과 남은 것
 
-Spring Boot의 세부 버전, 처음 보는 수신기를 등록하는 방법, 첫 계정을 만드는 방법, 방 윤곽 파일의 형식은 만들면서 정했다. 고른 것과 이유는 [server README](https://github.com/DeteCam/server/blob/main/README.md) 6절에 있다.
+Spring Boot의 세부 버전, 처음 보는 수신기를 등록하는 방법, 첫 계정을 만드는 방법, 방 윤곽 파일의 형식은 만들면서 정했다. 고른 것과 이유는 [server README](https://github.com/DeteCam/server/blob/main/README.md) 6절에 있다. server 저장소에서 일하는 규칙은 그 저장소의 [AGENTS.md](https://github.com/DeteCam/server/blob/main/AGENTS.md)에 있다.
 
-아직 정하지 않은 것은 둘이다.
+아직 정하지 않은 것은 셋이다.
 
 - **HTTPS를 어디서 받을지.** CloudFront를 쓸지는 배포할 때 고른다.
 - **`hw_rev`를 적는 방법.** 관리자가 적기로 했지만 적는 화면이 아직 없다. 지금은 비워 둔다.
+- **방 목록을 누구에게 보일지.** 지금은 다른 점검자가 적은 방 이름까지 보인다. 제안은 [tasks.md](tasks.md) 2절에 있다.
