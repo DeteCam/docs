@@ -115,6 +115,7 @@ CSI(채널 상태 정보)는 Wi-Fi 카드가 신호마다 재는 세기와 위�
 | 시스템 전체 스펙, 서버 스펙 | [specs/000-system/spec.md](specs/000-system/spec.md), [specs/001-server-cloud/spec.md](specs/001-server-cloud/spec.md) |
 | 수신기 요구사항과 벤치 계획 | [receiver 스펙](https://github.com/DeteCam/receiver/blob/main/specs/002-switch-ring-receiver/spec.md) |
 | 앱과 수신기가 주고받는 차례와 필드 이름 | app의 [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md)과 [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md) |
+| 앱이 서버에 올리는 차례, 한도, 거절하는 때 | [서버 스펙](specs/001-server-cloud/spec.md) 8절. 요청과 답의 꼴은 server의 [`openapi.json`](https://github.com/DeteCam/server/blob/main/openapi.json) |
 | 만드는 구조와 순서 | 스펙 옆의 `plan.md`와 `tasks.md`([수신기](https://github.com/DeteCam/receiver/tree/main/specs/002-switch-ring-receiver), [앱](https://github.com/DeteCam/app/tree/main/specs/001-receiver-control), [서버](specs/001-server-cloud/)) |
 | 회로, 배선, 조립, 켜기 | receiver의 [`hardware/`](https://github.com/DeteCam/receiver/tree/main/hardware) |
 | 출력할 판, 색, 순서 | [출력 안내](https://github.com/DeteCam/receiver/blob/main/hardware/cad/print/README.md) |
