@@ -1,7 +1,7 @@
 # DeteCam
 
 > **이 문서로 알 수 있는 것**: 무엇을 만드는지, 왜 이렇게 만드는지, 지금 어디까지 왔는지, 다음에 무엇을 읽으면 되는지.
-> **상태**: 2026-12-23 기준 설계와 시뮬레이션을 마쳤고 부품도 왔습니다. 무선 카드의 첫 시험은 1 m 안쪽에서 합격했습니다. 부품 시험과 조립을 시작하는 단계입니다. 방향과 위치를 실물로 잰 숫자는 아직 없습니다.
+> **상태**: 2026-12-26 기준 설계와 시뮬레이션을 마쳤고 부품도 왔습니다. 무선 카드의 첫 시험은 1 m 안쪽에서 합격했습니다. 처음 뽑은 3D 출력 부품 일부가 서로 맞지 않아 고쳤고, 고친 판을 다시 뽑을 차례입니다. 방향과 위치를 실물로 잰 숫자는 아직 없습니다.
 
 DeteCam은 방에 숨겨진 Wi-Fi 카메라를 찾아 **3차원 위치를 스마트폰 AR로 보여 주는** 종합설계(졸업작품)입니다. 숙소 · 화장실 · 탈의실의 불법 촬영 카메라와 시험실의 부정행위 카메라를 찾는 데 씁니다.
 
@@ -30,7 +30,7 @@ DeteCam은 방에 숨겨진 Wi-Fi 카메라를 찾아 **3차원 위치를 스마
 - **수신 단자가 두 개인 Wi-Fi 카드 한 장으로 안테나 16개를 씁니다.** 전자 스위치로 안테나를 차례로 고르고, 가운데 기준 안테나와 견주어 차이를 잽니다. 단자가 많은 비싼 장비가 필요 없습니다.
 - **실내 위치 오차의 가장 큰 원인은 벽에 튕긴 반사 신호입니다.** 계산에서 반사를 모두 지우면 0.5 m 안에 찾는 카메라가 62%에서 83%로 늘어납니다. 개발용 방 4개에서 벽 쪽 네 자리에 놓고 계산한 값이고, 지금 머리를 고르기 전의 안테나 배치입니다(설계 조건).
 - **그래서 카메라 가까이 가서 다시 잽니다.** 가까울수록 곧장 온 신호가 반사보다 세기 때문입니다. 두 번을 추정 위치 가까이로 옮겨 재면 카메라의 81.6%를 0.5 m 안에 찾고, 추정이 안정될 때까지 재면 85.4%를 찾습니다(설계 조건). 오차를 더 크게 잡은 현실 조건에서는 76.5%와 82.0%입니다. 벽 쪽 네 자리에서만 재면 64.0%와 56.9%였습니다(실물 카드에 맞추기 전의 계산).
-- **시중 부품만 꽂고 조여서 만듭니다.** 납땜도 주문 기판도 없습니다. 부품값의 한도는 70만 원 미만인데, 벽 흡착판까지 산 지금 합계는 약 70만 5천 원으로 조금 넘습니다. 모르는 배송비 한 건은 빠져 있습니다.
+- **시중 부품만 꽂고 조여서 만듭니다.** 납땜도 주문 기판도 없습니다. 부품값의 한도는 70만 원 미만인데, 벽 흡착판까지 산 지금 합계는 약 70만 7천 원으로 조금 넘습니다. 모르는 배송비 한 건은 빠져 있습니다.
 
 위 비율은 모두 **시뮬레이션 계산값**이며 목표를 이룬 증거가 아닙니다. 설계 조건은 하드웨어 오차를 설계값만큼 넣은 계산이고, 현실 조건은 오차와 잡음을 더 크게 잡은 계산입니다. 가까이 가서 다시 잰 값은 2.4 GHz, 검증용 방 8개, 카메라 960대, 사람 없는 방에서 계산했습니다. 수신기는 실제로 놓을 수 있는 가구 윗면과 벽 거치대에만 두었습니다. 자세한 표는 [놓을 수 있는 자리 결과](https://github.com/DeteCam/receiver/blob/main/simulation/결과_놓을_수_있는_자리.md)에 있습니다.
 
@@ -45,7 +45,7 @@ DeteCam은 방에 숨겨진 Wi-Fi 카메라를 찾아 **3차원 위치를 스마
 
 | 부분 | 상태 | 다음 |
 |---|---|---|
-| 수신기 하드웨어 | 설계 끝. 스프링, 베어링 같은 몇 가지(48 ~ 52번)를 사야 하고 나머지 부품은 있음 | 부품 시험, 3D 출력, 조립 |
+| 수신기 하드웨어 | 설계 끝. 처음 뽑은 고리 판과 다리가 맞지 않아 일곱 판을 고침. 스프링, 베어링, 나사 같은 몇 가지를 사야 하고 나머지 부품은 있음 | 고친 판 출력, 부품 시험, 조립 |
 | 안테나 스위치 펌웨어(Pico) | 만들었고 에뮬레이터 시험을 통과 | 실물 Pico에서 시험 |
 | CSI 수집 | 공개 프로그램과 드라이버를 우리 보드에 맞게 고침. 실물 카드에서 돌고, 1 m 안쪽에서 첫 시험에 합격([결과](https://github.com/DeteCam/receiver/blob/main/csi_capture/첫_관문_시험_결과.md)) | 카메라를 3 m와 6 m에 두고 재기 |
 | 위치 추정 | 시뮬레이션으로 방식을 고름. 놓을 수 있는 자리만 쓴 계산도 끝남 | 계산 시간 재기, 화장실 칸막이를 방 지도에 넣어 보기 |
@@ -74,7 +74,7 @@ CSI(채널 상태 정보)는 Wi-Fi 카드가 신호마다 재는 세기와 위�
 | 교수님 · 심사위원 | [주제_설명서.md](주제_설명서.md), [design/설계_한눈에.md](design/설계_한눈에.md), [회로 설계](https://github.com/DeteCam/receiver/blob/main/hardware/회로_설계.md) |
 | 새 팀원 | 이 문서, [AGENTS.md](AGENTS.md), [할_일.md](할_일.md), [design/결정과_근거.md](design/결정과_근거.md), 맡은 저장소의 README |
 | AI 에이전트 | 이 문서, [AGENTS.md](AGENTS.md), [할_일.md](할_일.md), [design/결정과_근거.md](design/결정과_근거.md), 맡은 스펙 |
-| 조립하는 사람 | [구매_부품_목록.md](구매_부품_목록.md), [출력 안내](https://github.com/DeteCam/receiver/blob/main/hardware/cad/print/README.md), [조립 순서](https://github.com/DeteCam/receiver/blob/main/hardware/조립_순서.md), [처음 켜기와 점검](https://github.com/DeteCam/receiver/blob/main/hardware/처음_켜기와_점검.md) |
+| 조립하는 사람 | [구매_부품_목록.md](구매_부품_목록.md), [출력 안내](https://github.com/DeteCam/receiver/blob/main/hardware/cad/print/README.md), [조립 순서](https://github.com/DeteCam/receiver/blob/main/hardware/조립_순서.md), [한 단계씩 따라 하는 페이지](https://github.com/DeteCam/receiver/blob/main/hardware/assembly_steps/README.md), [처음 켜기와 점검](https://github.com/DeteCam/receiver/blob/main/hardware/처음_켜기와_점검.md) |
 | 앱 개발자 | [app README](https://github.com/DeteCam/app/blob/main/README.md), [가짜 수신기 켜기](https://github.com/DeteCam/receiver/blob/main/daemon/README.md), [API 계약](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_계약.md), [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md), [앱 계획](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/plan.md), [앱 할 일](https://github.com/DeteCam/app/blob/main/specs/001-receiver-control/tasks.md) |
 | 서버 · 웹 개발자 | [server README](https://github.com/DeteCam/server/blob/main/README.md), [서버 스펙](specs/001-server-cloud/spec.md), [서버 계획](specs/001-server-cloud/plan.md), [서버 할 일](specs/001-server-cloud/tasks.md), [API 필드](https://github.com/DeteCam/app/blob/main/docs/앱_수신기_API_필드.md) |
 | AI · 위치 추정 개발자 | [ai README](https://github.com/DeteCam/ai/blob/main/README.md), [알고리즘 설계](https://github.com/DeteCam/ai/blob/main/docs/알고리즘_설계.md), [위치 추정 계산 결과](https://github.com/DeteCam/receiver/blob/main/simulation/결과_위치_추정.md) |
